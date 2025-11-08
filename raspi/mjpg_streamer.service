@@ -1,0 +1,24 @@
+[Unit]
+Description=MJPEG Streamer Service (USB Webcam)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=RESOLUTION=640x480
+Environment=FPS=15
+Environment=QUALITY=70
+Environment=PORT=8000
+Environment=DEVICE=/dev/video0
+# Uncomment and set if you want auth
+# Environment=USERNAME=stream
+# Environment=PASSWORD=secretpass
+WorkingDirectory=/home/pi/stream
+ExecStart=/home/pi/stream/run_mjpg_streamer.sh
+Restart=always
+RestartSec=5
+User=pi
+Group=pi
+
+[Install]
+WantedBy=multi-user.target
